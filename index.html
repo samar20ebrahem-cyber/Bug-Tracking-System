@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="ri-bug-fill"></i>
+            <h2>Bugify <span>System</span></h2>
+        </div>
+        <div class="user-profile">
+            <span><i class="ri-user-settings-line"></i>Admin Panel</span>
+        </div>
+    </header>
+    <main>
+        <section class="stats">
+
+           <div class="stat-card total">
+                <div class="stat-info">
+                    <h3>Total Bugs</h3>
+                    <p id="total-count">0</p>
+                </div>
+                <i class="ri-folder-open-line"></i>
+            </div>
+
+           <div class="stat-card progress">
+                <div class="stat-info">
+                    <h3>In Progress</h3>
+                    <p id="progress-count">0</p>
+                </div>
+                   <i class="ri-git-merge-line"></i>
+                </div>
+          <div class="stat-card solved">
+                <div class="stat-info">
+                    <h3>Resolved</h3>
+                    <p id="solved-count">0</p>
+                </div>
+                <i class="ri-checkbox-circle-line"></i>
+            </div>
+            
+        <div class="content">
+             <section class="form-area">
+                <h3><i class="ri-add-box-line"></i> Report a Bug</h3>
+                <form id="bug-form">
+                <div class="form-group">
+                    <label for="bug-title">Bug Title</label>
+                    <input type="text" id="bug-title" placeholder="e.g., Login button not working" required>
+                </div>
+                <div class="form-group">
+                    <label for="bug-desc">Description</label>
+                    <textarea id="bug-desc" rows="3" placeholder="Describe the issue in detail..." required></textarea>
+                    </div>
+
+               <div class="form-group">
+                    <label for="bug-severity">Severity Level</label>
+                    <select id="bug-severity">
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">
+                    Add Bug 
+                    <i class="ri-send-plane-fill"></i>
+                </button>
+                </form>
+             </section>
+             <!-- ================================ TABLE SECTION ====================================== -->
+            <section class="table-area">
+                <h3><i class="ri-list-check-2"></i> Active Bug List</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bug Details</th>
+                            <th>Severity</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bugs-table-body">
+                        <tr>
+                            <td>
+                                <strong>Cart button crashes app</strong>
+                                <p>Happens when users click checkout on iOS screens.</p>
+                            </td>
+                            <td>
+                                <span class="badge high">High</span>
+                            </td>
+                            <td>
+                                <span class="status-btn state-progress">In Progress</span>
+                            </td>
+                                <td>
+                                    <button class="action-btn delete"><i class="ri-delete-bin-line"></i></button>
+                                </td>
+                            </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+        </section>
+    </main>
+</body>
+<script src="app.js"></script>
+</html>
