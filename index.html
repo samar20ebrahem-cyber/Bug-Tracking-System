@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <title>Document</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Bug Tracking System</title>
 </head>
 <body>
     <header>
@@ -14,18 +14,20 @@
             <h2>Bugify <span>System</span></h2>
         </div>
         <div class="user-profile">
-            <span><i class="ri-user-settings-line"></i>Admin Panel</span>
+            <span><i class="ri-user-settings-line"></i> &nbsp; Admin Panel</span>
         </div>
     </header>
-    <main>
-        <section class="stats">
 
+    <main>
+        <div class="stats"> 
            <div class="stat-card total">
                 <div class="stat-info">
                     <h3>Total Bugs</h3>
                     <p id="total-count">0</p>
                 </div>
-                <i class="ri-folder-open-line"></i>
+                <div class="icons">
+                     <i class="ri-folder-open-line"></i>
+                </div>
             </div>
 
            <div class="stat-card progress">
@@ -33,14 +35,19 @@
                     <h3>In Progress</h3>
                     <p id="progress-count">0</p>
                 </div>
+                <div class="icons">
                    <i class="ri-git-merge-line"></i>
+                </div>
                 </div>
           <div class="stat-card solved">
                 <div class="stat-info">
                     <h3>Resolved</h3>
                     <p id="solved-count">0</p>
                 </div>
+                <div class="icons">
                 <i class="ri-checkbox-circle-line"></i>
+                </div>
+            </div>
             </div>
             
         <div class="content">
@@ -102,8 +109,8 @@
                 </table>
             </section>
         </div>
-        </section>
+        
     </main>
 </body>
-<script src="app.js"></script>
+<script src="/javaScript/app.js"></script>
 </html>
