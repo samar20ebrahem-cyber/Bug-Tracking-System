@@ -1,3 +1,4 @@
+// document.addEventListener('DOMContentLoaded', () => {
 /* ############################ counter ############################ */ 
 const Total_Bugs = document.getElementById('total-count')
 const In_Progress = document.getElementById('progress-count')
@@ -10,7 +11,8 @@ const bugDesc = document.getElementById('bug-desc')
 const selectOption = document.getElementById('bug-severity')
 const selectOptionStatus = document.getElementById('status-select')
 const btnSubmit = document.querySelector('.submit-btn')
-/* ############################## TABLE  ############################ */      
+
+/* ############################## TABLE  ############################ */   
 const tableBody = document.getElementById('bugs-table-body');
 // المصفوف اللي هيكون فيها كل البجز
 let bugsList = [];
@@ -18,15 +20,13 @@ let bugsList = [];
 function updateCounters(){
     Total_Bugs.textContent =  bugsList.length
     In_Progress.textContent = bugsList.filter(bug => bug.status === 'In Progress').length
-    resolved .textContent = bugsList.filter(bug => bug.status === 'Resolved').length 
+    resolved.textContent = bugsList.filter(bug => bug.status === 'Resolved').length 
 }
 
 
 function renderBugs(){
     tableBody.innerHTML = '' //  بتفضي محتوي الجدول 
-
-
-bugsList.forEach((bug,index) => {
+    bugsList.forEach((bug,index) => {
     const row =document.createElement('tr')
     row.innerHTML = `
     <td id="title"><strong>${bug.title}</strong></td>
@@ -41,9 +41,7 @@ bugsList.forEach((bug,index) => {
         </button>
     </td>
     `
-
     tableBody.appendChild(row)
-
 })
     updateCounters()
 }
@@ -74,3 +72,42 @@ bugsList.push(newBug)
 renderBugs();
 bugForm.reset();
 })
+/*################## SEARCH BAR  #################3*/ 
+const searchInput = document.getElementById('search-bug')
+searchInput.addEventListener('keyup', (e) => {
+   const filter = e.target.value.toLowerCase().trim()
+   const rows = document.querySelectorAll('#bugs-table-body tr');
+
+   rows.forEach(row => {
+    let titleCell = row.cells[0]
+    let developerCell = row.cells[2]
+    const titleText = titleCell.textContent.toLowerCase();
+    const developerText = developerCell.textContent.toLowerCase();
+    // لو الانبت فاضي
+    if(filter === ''){
+        row.style.display ='table-row';  //   يظهر الجدول زي ما هوا 
+        titleCell.style.backgroundColor = '';
+        developerCell.style.backgroundColor = '';
+        return;
+    }
+    // لوفية حاجه ف الانبت
+    if (titleText.includes(filter) || developerText.includes(filter)) {
+            row.style.display = 'table-row'; //هنا بقولة اظهر الجدول بس استني شوف الشرط الي بعده الاول هيقولك اي 
+            if (developerText.includes(filter)) {
+                developerCell.style.backgroundColor = '#a8e6cf';
+            }else{
+           developerCell.style.backgroundColor = '';
+    } 
+     if (titleText.includes(filter)) {
+                titleCell.style.backgroundColor = '#a8e6cf';
+            }else{
+           titleCell.style.backgroundColor = '';
+    }
+}else{
+    row.style.display ='none';
+    titleCell.style.backgroundColor = '';
+    developerCell.style.backgroundColor = '';
+}
+   })
+})
+// });

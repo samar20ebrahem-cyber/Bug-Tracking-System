@@ -97,7 +97,14 @@
              </section>
              <!-- ================================ TABLE SECTION ====================================== -->
             <section class="table-area">
-                <h3><i class="ri-list-check-2"></i> Active Bug List</h3>
+                <div class="table-header">
+                      <h3><i class="ri-list-check-2"></i> Active Bug List</h3>
+        
+                     <div class="search-box">
+                            <i class="ri-search-line"></i>
+                            <input type="text" id="search-bug" placeholder="Search bugs by title or assignee...">
+                     </div>
+               </div>
                 <table>
                     <thead>
                         <tr>
@@ -111,12 +118,11 @@
                         </tr>
                     </thead>
                     <tbody id="bugs-table-body">
-                        
                     </tbody>
                 </table>
             </section>
         </div> 
     </main>
 </body>
-<script src="./javaScript/app.js"></script>
+<script src="javaScript/app.js"></script>
 </html>
