@@ -1,4 +1,5 @@
-// document.addEventListener('DOMContentLoaded', () => {
+// استني لما صفحه الHTML تحمل الاول
+document.addEventListener('DOMContentLoaded', () => {
 /* ############################ counter ############################ */ 
 const Total_Bugs = document.getElementById('total-count')
 const In_Progress = document.getElementById('progress-count')
@@ -16,7 +17,17 @@ const btnSubmit = document.querySelector('.submit-btn')
 const tableBody = document.getElementById('bugs-table-body');
 // المصفوف اللي هيكون فيها كل البجز
 let bugsList = [];
-/*############ ##########33333*/ 
+/*############ LOCAL STORAGE ##########33333*/ 
+function  saveToLocalStorage(){
+    localStorage.setItem('bugsList',JSON.stringify(bugsList))
+}
+function loadFromLocalStorage(){
+    const savedBugs = localStorage.getItem('bugsList')
+    if(savedBugs) {
+        bugsList = JSON.parse(savedBugs)
+    }
+}
+/*############ Update Counters ##########33333*/ 
 function updateCounters(){
     Total_Bugs.textContent =  bugsList.length
     In_Progress.textContent = bugsList.filter(bug => bug.status === 'In Progress').length
@@ -49,6 +60,7 @@ function renderBugs(){
 // Splice function 
 window.deleteBug=function(index){
     bugsList.splice(index,1)
+    saveToLocalStorage() 
     renderBugs()   //هتلف تاني  
 }
 
@@ -69,6 +81,7 @@ btnSubmit.addEventListener('click', (event) => {
     date: new Date().toLocaleDateString() ,
     }
 bugsList.push(newBug)
+saveToLocalStorage() //حفظ بعد اما يضيف
 renderBugs();
 bugForm.reset();
 })
@@ -94,7 +107,7 @@ searchInput.addEventListener('keyup', (e) => {
     if (titleText.includes(filter) || developerText.includes(filter)) {
             row.style.display = 'table-row'; //هنا بقولة اظهر الجدول بس استني شوف الشرط الي بعده الاول هيقولك اي 
             if (developerText.includes(filter)) {
-                developerCell.style.backgroundColor = '#a8e6cf';
+                developerCell.style.backgroundColor = '#a8e6cf';  // هينفذ  هنا لو الشرط اتحقق كدا هيكون عندي  كودين متنفذين  اللون وظهور الجدول  وهكذا ف اللي بعده   
             }else{
            developerCell.style.backgroundColor = '';
     } 
@@ -110,4 +123,6 @@ searchInput.addEventListener('keyup', (e) => {
 }
    })
 })
-// });
+loadFromLocalStorage(); // حمل البيانات
+renderBugs();
+});
